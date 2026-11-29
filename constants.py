@@ -22,3 +22,5 @@ BUTTON_FONT_SIZE = 30
 TITLE_FONT_SIZE = 60
 
 REMOVED_CELLS = {"easy": 30, "medium": 40, "hard": 50}
+
+#
