@@ -26,7 +26,6 @@ def button_row(screen, labels, y):
 
 
 def menu(screen, title, labels):
-    """Title + row of buttons. Returns the label that was clicked."""
     while True:
         screen.fill(BG_COLOR)
         text = pygame.font.Font(None, TITLE_FONT_SIZE).render(title, True, LINE_COLOR)
@@ -43,7 +42,6 @@ def menu(screen, title, labels):
 
 
 def play(screen, difficulty):
-    """Runs one game. Returns True (won), False (lost) or None (Restart)."""
     board = Board(WIDTH, HEIGHT, screen, difficulty)
     while True:
         screen.fill(BG_COLOR)
