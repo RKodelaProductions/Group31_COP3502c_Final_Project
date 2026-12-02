@@ -23,3 +23,16 @@ class Board:
         else:
             return None
 
+    def get_selected_cell(self):
+        if self.selected is None:
+            return None
+
+        if self.cells == []:
+            return None
+
+        row = self.selected[0]
+        col = self.selected[1]
+
+        return self.cells[row][col]
+
+
