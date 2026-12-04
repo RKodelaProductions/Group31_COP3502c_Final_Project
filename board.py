@@ -1,5 +1,10 @@
 import pygame
+import math
 from constants import *
+
+
+N = BOARD_SIZE // CELL_SIZE
+BOX_LENGTH = int(math.sqrt(N))
 
 
 class Board:
@@ -12,7 +17,7 @@ class Board:
         self.cells = []
 
     def select(self, row, col):
-        if row >= 0 and row < 9 and col >= 0 and col < 9:
+        if row >= 0 and row < N and col >= 0 and col < N:
             self.selected = (row, col)
 
     def click(self, x, y):
@@ -36,17 +41,20 @@ class Board:
         return self.cells[row][col]
 
     def draw(self):
-        for i in range(10):
-            if i % 3 == 0:
+        for i in range(N + 1):
+            if i % BOX_LENGTH == 0:
                 line_width = THICK_LINE
             else:
                 line_width = THIN_LINE
 
-            position = i * CELL_SIZE
 
-            pygame.draw.line(self.screen, LINE_COLOR, (0,position), (BOARD_SIZE, position), line_width)
+            x = i * CELL_SIZE
+            y = i * CELL_SIZE
 
-            pygame.draw.line(self.screen, LINE_COLOR, (position, 0), (position, BOARD_SIZE), line_width)
+
+            pygame.draw.line(self.screen, LINE_COLOR, (0,y), (BOARD_SIZE, y), line_width)
+
+            pygame.draw.line(self.screen, LINE_COLOR, (x, 0), (x, BOARD_SIZE), line_width)
 
         if self.selected is not None:
             row = self.selected[0]
