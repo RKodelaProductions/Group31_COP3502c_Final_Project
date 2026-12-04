@@ -101,3 +101,59 @@ class Board:
         for row in range(N):
             for col in range(N):
                 self.board[row][col] = self.cells[row][col].value
+
+
+    def place_number(self, value):
+        if self.selected is not None:
+            row = self.selected[0]
+            col = self.selected[1]
+
+            if self.original_board[row][col] == 0:
+                cell = self.get_selected_cell()
+                cell.set_cell_value(value)
+                cell.set_sketched_value(0)
+
+                self.update_board()
+
+
+    def clear(self):
+        if self.selected is not None:
+            row = self.selected[0]
+            col = self.selected[1]
+
+            if self.original_board[row][col] == 0:
+                cell = self.get_selected_cell()
+                cell.set_cell_value(0)
+                cell.set_sketched_value(0)
+
+                self.update_board()
+
+    def reset_to_original(self):
+
+        for row in range(N):
+            for col in range(N):
+                value = self.original_board[row][col]
+
+                self.cells[row][col].set_cell_value(value)
+                self.cells[row][col].set_sketched_value(0)
+
+        self.selected = None
+        self.update_board()
+
+
+    def find_empty(self):
+        self.update_board()
+
+        for row in range(N):
+            for col in range(N):
+                if self.board[row][col] == 0:
+                    return (row, col)
+
+        return None
+
+    def is_full(self):
+        if self.find_empty() is None:
+            return True
+        else:
+            return False
+
