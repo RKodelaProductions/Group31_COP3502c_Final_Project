@@ -1,7 +1,7 @@
 import sys
 import pygame
 from constants import *
-from fake_board import Board   # change to: from board import Board  at the merge
+from board import Board   # change to: from board import Board  at the merge
 
 N = BOARD_SIZE // CELL_SIZE
 MOVES = {pygame.K_UP: (-1, 0), pygame.K_DOWN: (1, 0), pygame.K_LEFT: (0, -1), pygame.K_RIGHT: (0, 1)}
