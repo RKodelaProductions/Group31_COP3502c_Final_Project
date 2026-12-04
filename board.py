@@ -1,6 +1,8 @@
 import pygame
 import math
 from constants import *
+from sudoku_generator import generate_sudoku
+from cell import cell
 
 
 N = BOARD_SIZE // CELL_SIZE
@@ -15,6 +17,20 @@ class Board:
         self.difficulty = difficulty
         self.selected = None
         self.cells = []
+        removed = REMOVED_CELLS[difficulty]
+        self.board = generate_sudoku(9, removed)
+
+        self.original_board = copy.deepcopy(self.board)
+
+        for row in range(N):
+            cell_row = []
+
+            for col in range(N):
+                cell = Cell(self.board[row][col], row, col, self.screen)
+                cell_row.append(cell)
+            self.cells.append(cell_row)
+
+
 
     def select(self, row, col):
         if row >= 0 and row < N and col >= 0 and col < N:
@@ -41,6 +57,11 @@ class Board:
         return self.cells[row][col]
 
     def draw(self):
+
+        for row in self.cells:
+            for cell in row:
+                cell.draw()
+
         for i in range(N + 1):
             if i % BOX_LENGTH == 0:
                 line_width = THICK_LINE
@@ -66,3 +87,17 @@ class Board:
             pygame.draw.rect(self.screen, SELECT_COLOR, (x, y, CELL_SIZE, CELL_SIZE), THICK_LINE)
 
 
+
+    def sketch(self, value):
+        if self.selected is not None:
+            row = self.selected[0]
+            col = self.selected[1]
+
+            if self.original_board[row][col] == 0:
+                cell = self.get_selected_cell()
+                cell.set_sketched_value(value)
+
+    def update_board(self):
+        for row in range(N):
+            for col in range(N):
+                self.board[row][col] = self.cells[row][col].value
