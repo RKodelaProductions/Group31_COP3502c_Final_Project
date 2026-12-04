@@ -1,10 +1,10 @@
-import math, random
-
 """
 This was adapted from a GeeksforGeeks article "Program for Sudoku Generator"
 by Aarti_Rathi and Ankur Trisal
 https://www.geeksforgeeks.org/program-sudoku-generator/
 """
+
+import math, random
 
 
 class SudokuGenerator:
@@ -23,6 +23,13 @@ class SudokuGenerator:
 
         Return: None
         """
+        # Validate the inputs so a bad value fails here with a clear message
+        # instead of building a broken board.
+        if int(math.sqrt(row_length)) ** 2 != row_length:
+            raise ValueError("row_length must be a perfect square (e.g. 9)")
+        if not 0 <= removed_cells <= row_length ** 2:
+            raise ValueError("removed_cells must be between 0 and row_length squared")
+
         self.row_length = row_length          # board is row_length x row_length
         self.removed_cells = removed_cells    # how many cells remove_cells() clears
         # 2D list of ints; 0 means "empty cell"
@@ -133,13 +140,13 @@ class SudokuGenerator:
 
         Return: None
         """
+        # Shuffle the digits 1-9 once, then deal them out one per cell.
+        # This guarantees no repeats without retrying random guesses.
+        digits = list(range(1, self.row_length + 1))
+        random.shuffle(digits)
         for row in range(row_start, row_start + self.box_length):
             for col in range(col_start, col_start + self.box_length):
-                # Keep picking random digits until we find one not yet in this box
-                num = random.randint(1, self.row_length)
-                while not self.valid_in_box(row_start, col_start, num):
-                    num = random.randint(1, self.row_length)
-                self.board[row][col] = num
+                self.board[row][col] = digits.pop()
 
     def fill_diagonal(self):
         """
@@ -217,15 +224,12 @@ class SudokuGenerator:
         Parameters: None
         Return: None
         """
-        removed = 0
-        while removed < self.removed_cells:
-            # Pick a random cell
-            row = random.randint(0, self.row_length - 1)
-            col = random.randint(0, self.row_length - 1)
-            # Only count it the first time it is cleared
-            if self.board[row][col] != 0:
-                self.board[row][col] = 0
-                removed += 1
+        # List every cell, then pick removed_cells DIFFERENT ones at random.
+        # random.sample never repeats a cell, so no cell is removed twice and
+        # there is no loop that could run forever.
+        cells = [(r, c) for r in range(self.row_length) for c in range(self.row_length)]
+        for row, col in random.sample(cells, self.removed_cells):
+            self.board[row][col] = 0
 
 
 def generate_sudoku(size, removed):
