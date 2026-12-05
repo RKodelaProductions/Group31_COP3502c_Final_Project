@@ -1,8 +1,9 @@
 import pygame
 import math
+import copy
 from constants import *
 from sudoku_generator import generate_sudoku
-from cell import cell
+from cell import Cell
 
 
 N = BOARD_SIZE // CELL_SIZE
@@ -156,4 +157,35 @@ class Board:
             return True
         else:
             return False
+
+    def check_board(self):
+        self.update_board()
+
+        numbers = list(range(1, N+1))
+
+        for row in range(N):
+            if sorted(self.board[row]) != numbers:
+                return False
+
+        for col in range(N):
+            column = []
+
+            for row in range(N):
+                column.append(self.board[row][col])
+
+            if sorted(column) != numbers:
+                return False
+
+        for row_start in range(0, N, BOX_LENGTH):
+            for col_start in range(0, N, BOX_LENGTH):
+                box = []
+
+                for row in range(row_start, row_start + BOX_LENGTH):
+                    for col in range(col_start, col_start + BOX_LENGTH):
+                        box.append(self.board[row][col])
+
+                if sorted(box) != numbers:
+                    return False
+
+        return True
 
